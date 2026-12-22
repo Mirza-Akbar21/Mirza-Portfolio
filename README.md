@@ -1,89 +1,49 @@
-# Mirza Akbar Ali Baig — Personal Portfolio Website
+# Mirza Akbar Ali Baig — Personal Portfolio
 
-A production-ready, graphics-rich, highly animated personal portfolio website for **Mirza Akbar Ali Baig**, Full Stack Web Developer. Crafted with a dark "black + light purple" aesthetic, fluid 3D wireframe visuals, smooth Lenis scrolling, Framer Motion transitions, GSAP effects, and zero-backend EmailJS form integration.
-
----
-
-## 🚀 Live Tech Stack
-
-- **Framework**: React 18 + Vite (JavaScript / ES Modules)
-- **Styling**: Tailwind CSS with custom glassmorphism utilities & glowing effects
-- **Component Animations**: Framer Motion 11 (accordion, filter tabs, layout animations, stagger)
-- **Scroll Physics & Advanced Effects**: Lenis + GSAP ScrollTrigger
-- **Interactive 3D / Background Visuals**: Three.js (interactive floating wireframe 3D geometric shapes & particle cloud responding to mouse coordinates)
-- **Iconography**: Lucide React
-- **Forms & Notifications**: EmailJS (`@emailjs/browser`) + Canvas Confetti
-- **Typography**: Google Fonts (*Space Grotesk*, *Sora*, *Inter*, *JetBrains Mono*)
+A modern, high-performance personal portfolio website for **Mirza Akbar Ali Baig**, Full Stack Web Developer. Built with React 18, Vite, Tailwind CSS, Framer Motion, Three.js, and Lenis smooth scrolling, featuring an obsidian dark theme, 60fps animations, and zero-backend Web3Forms contact integration.
 
 ---
 
-## 🎨 Design Direction & Theme
+## Tech Stack
 
-- **Background**: Near-black (`#050505` to `#0A0A0F`) with subtle radial noise grain
-- **Primary Accent**: Light Purple (`#A78BFA`)
-- **Secondary Accent**: Lavender (`#C4B5FD`)
-- **Deep Glow**: Violet (`#7C3AED`)
-- **Headings**: Off-white (`#F4F4F5`)
-- **Body Text**: Muted slate/gray (`#A1A1AA`)
-- **Interactive Cursor**: Desktop dual-ring magnetic cursor disabled on touch devices
-- **Top Bar**: Real-time purple gradient scroll progress indicator
-- **Preloader**: Monogram logo reveal with percentage counter and smooth fade out
+- **Framework:** React 18 + Vite
+- **Styling:** Tailwind CSS (obsidian surfaces, gradient borders, responsive glassmorphism)
+- **Animations & Smooth Scroll:** Framer Motion 11 + Lenis
+- **3D & Motion Graphics:** Three.js (desktop interactive wireframe & particle canvas) + GPU-accelerated SVG motion graphics
+- **Icons:** Lucide React
+- **Contact Form:** Web3Forms (`https://api.web3forms.com/submit`) + EmailJS fallback + Canvas Confetti
+- **Typography:** Syne, Space Grotesk, Plus Jakarta Sans, and JetBrains Mono
 
 ---
 
-## 📁 Project Architecture
+## Key Features
 
-```
+- **Interactive Hero Section:** 3D Three.js wireframe & particle background (desktop), cursor-following spotlight glow, rotating typewriter roles, magnetic CTA buttons, and animated stat counters.
+- **About & Experience Timeline:** Portrait frame, downloadable PDF resume, and an interactive accordion featuring a scroll-driven vertical progress line for work experience, education, certifications, skills (including AI Agents & AI Coding Tools), and industries.
+- **Infinite Tech Stack Marquee:** Dual-row GPU CSS marquee moving in opposite directions with pause-on-hover.
+- **Responsive Services Showcase:** Swipeable touch slider with pagination controls on mobile, and a 2/3-column interactive 3D tilt card grid on tablet and desktop.
+- **Filterable Portfolio Showcase:** 11 client & custom projects with multi-category filtering (`All Projects`, `Consultation`, `E-Commerce`, `Custom`), optimized `.webp` thumbnails, hover build notes, and expand/collapse toggle.
+- **Contact & Quick Reach:** Validated inquiry form powered by Web3Forms, direct email/phone links, and a floating WhatsApp action button.
+
+---
+
+## Project Structure
+
+```text
 mirza-portfolio/
 ├── public/
-│   ├── favicon.svg             # Custom glowing monogram favicon
-│   ├── avatar.webp             # Profile portrait placeholder
-│   ├── resume.pdf              # CV / Resume file placeholder
-│   └── projects/               # High-fidelity project screenshots & previews
-│       ├── hakimi-law.webp
-│       ├── saifee-chemicals.webp
-│       ├── tenx-fashion.webp
-│       ├── she-is-beauty.webp
-│       ├── force-fragrance.webp
-│       ├── nexaflow.webp
-│       ├── vertex-crm.webp
-│       └── omni-sync.webp
+│   ├── projects/                 # Optimized .webp & .png project thumbnails
+│   ├── avatar.webp               # Profile portrait
+│   ├── favicon.svg               # Custom monogram favicon
+│   └── Mirza-Full-Stack-Web-Development-Resume.pdf
 ├── src/
-│   ├── assets/                 # Static styles & brand graphics
-│   ├── components/             # Reusable UI widgets
-│   │   ├── CustomCursor.jsx    # Dual-ring cursor with hover scale
-│   │   ├── FloatingWhatsApp.jsx# Bottom-right direct chat trigger
-│   │   ├── Footer.jsx          # Site footer with back-to-top button
-│   │   ├── HeroBackground.jsx  # Three.js 3D wireframe & particle canvas
-│   │   ├── MagneticButton.jsx  # Magnetic physics CTA button
-│   │   ├── Marquee.jsx         # Infinite auto-scrolling tech banner
-│   │   ├── Navbar.jsx          # Glass sticky navigation + mobile overlay
-│   │   ├── Preloader.jsx       # Initial load sequence
-│   │   ├── ScrollProgressBar.jsx # Top purple gradient progress
-│   │   ├── StatCounter.jsx     # Animated numeric count-up
-│   │   ├── TiltCard.jsx        # 3D parallax tilt + radial cursor glow
-│   │   └── Typewriter.jsx      # Rotating typewriter loop
-│   ├── data/                   # Centralized editable content files
-│   │   ├── education.js        # Degrees & academic history
-│   │   ├── experience.js       # Career positions & milestones
-│   │   ├── industries.js       # Industry domains served
-│   │   ├── personal.js         # Name, contact info, bio, stats, socials
-│   │   ├── projects.js         # Live websites, categories, tags, links
-│   │   ├── services.js         # 9 service cards & deliverables
-│   │   └── techStack.js        # Technologies for the infinite marquee
-│   ├── hooks/
-│   │   ├── useReducedMotion.js # Accessibility hook
-│   │   └── useSmoothScroll.js  # Lenis + GSAP integration
-│   ├── sections/
-│   │   ├── HeroSection.jsx     # Hero with 3D canvas, CTA, stats
-│   │   ├── AboutSection.jsx    # Photo frame + 5-item animated accordion
-│   │   ├── TechStackSection.jsx# Infinite marquee banner
-│   │   ├── ServicesSection.jsx # 9 services with 3D parallax tilt
-│   │   ├── ProjectsSection.jsx # Categorized tabs with animated shuffle
-│   │   └── ContactSection.jsx  # Form with validation + EmailJS
-│   ├── App.jsx                 # Main layout wrapper
-│   ├── index.css               # Tailwind CSS & custom utilities
-│   └── main.jsx                # Application root
+│   ├── components/               # Reusable UI & animation components
+│   ├── data/                     # Editable content files (personal, projects, services, skills, experience, education, industries, techStack)
+│   ├── hooks/                    # Custom hooks (useSmoothScroll, useReducedMotion)
+│   ├── sections/                 # Page sections (Hero, About, TechStack, Services, Projects, Contact)
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
 ├── .env.example
 ├── index.html
 ├── package.json
@@ -93,106 +53,67 @@ mirza-portfolio/
 
 ---
 
-## 🛠️ Getting Started
+## Getting Started
 
-### 1. Prerequisites
-- Node.js (v18.0.0 or higher recommended)
-- npm or yarn or pnpm
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Mirza-Akbar21/Mirza-Portfolio.git
+cd Mirza-Portfolio
+```
 
 ### 2. Install Dependencies
 ```bash
 npm install
 ```
 
-### 3. Start Development Server
+### 3. Configure Environment Variables
+Copy `.env.example` to `.env` and add your Web3Forms access key:
+```env
+VITE_WEB3FORMS_ACCESS_KEY=your_web3forms_access_key
+```
+
+### 4. Run Development Server
 ```bash
 npm run dev
 ```
-Open your browser and navigate to `http://localhost:3000` (or the port indicated in terminal).
 
-### 4. Build for Production
+### 5. Build for Production
 ```bash
 npm run build
-```
-Creates an optimized, minified production build in the `dist/` directory with vendor code-splitting.
-
-### 5. Preview Production Build
-```bash
 npm run preview
 ```
 
 ---
 
-## ✏️ How to Edit Content & Data
+## Editing Content
 
-All textual and data content is intentionally decoupled from component markup and located in `src/data/`:
-
-| File | What to edit |
-| --- | --- |
-| `src/data/personal.js` | Your name, roles, headline, short bio, email, phone number, WhatsApp number, and social links |
-| `src/data/projects.js` | Add, remove, or edit client projects, screenshots, categories, tech tags, and live URLs |
-| `src/data/services.js` | Edit service titles, descriptions, and feature bullet points |
-| `src/data/experience.js`| Add or modify work history, company names, dates, and bullet points |
-| `src/data/education.js` | Add or update degrees, certifications, or colleges |
-| `src/data/techStack.js` | Add new programming languages, frameworks, or libraries to the marquee |
+All portfolio content is stored in `src/data/`:
+- `src/data/personal.js` — Name, roles, bio, email, phone, WhatsApp, stats, and social links
+- `src/data/projects.js` — Project titles, categories, thumbnails, tech tags, and links
+- `src/data/services.js` — Service cards, deliverables, and tags
+- `src/data/experience.js` — Work experience timeline
+- `src/data/education.js` — Degree, certifications, and languages
+- `src/data/skills.js` — Categorized skill badges
+- `src/data/techStack.js` — Tech stack marquee items
 
 ---
 
-## 🖼️ How to Replace Images & Resume
+## Deployment
 
-1. **Profile Picture**:
-   - Replace `public/avatar.webp` with your own portrait image (square or 4:5 aspect ratio works best).
-2. **Project Screenshots**:
-   - Place your screenshots in `public/projects/` (recommended 16:10 or 16:9 ratio, ~800x500px).
-   - Update the image path in `src/data/projects.js`.
-3. **Resume / CV**:
-   - Replace `public/resume.pdf` with your actual PDF resume. The "Download CV" button automatically links here.
-
----
-
-## 📧 How to Configure EmailJS (Contact Form)
-
-The contact form works out of the box in **demo mode** (simulates submission and triggers celebratory confetti). To connect your real email inbox:
-
-1. Create a free account at [EmailJS](https://www.emailjs.com/).
-2. Create an **Email Service** (e.g. Gmail, Outlook).
-3. Create an **Email Template** with these template variables:
-   - `{{from_name}}`
-   - `{{from_email}}`
-   - `{{phone_number}}`
-   - `{{website_type}}`
-   - `{{message}}`
-4. Copy your **Service ID**, **Template ID**, and **Public Key**.
-5. Create a `.env` file in the root directory (based on `.env.example`):
-   ```env
-   VITE_EMAILJS_SERVICE_ID=your_service_id_here
-   VITE_EMAILJS_TEMPLATE_ID=your_template_id_here
-   VITE_EMAILJS_PUBLIC_KEY=your_public_key_here
-   ```
-6. Restart your dev server (`npm run dev`). Submissions will now be delivered straight to your email!
-
----
-
-## 🌐 Deployment
-
-### Vercel
-1. Push your repository to GitHub.
-2. Go to [vercel.com](https://vercel.com/) and import the repository.
-3. Framework preset: **Vite**.
-4. Root Directory: `./` (or directory path if monorepo).
-5. Add your `.env` variables under Project Settings -> Environment Variables.
-6. Click **Deploy**.
+### Vercel (Recommended)
+1. Push this repository to GitHub.
+2. Import the repository at [vercel.com](https://vercel.com/).
+3. Set Framework Preset to **Vite** (`npm run build` / output directory `dist`).
+4. Add `VITE_WEB3FORMS_ACCESS_KEY` under **Environment Variables**.
+5. Click **Deploy**.
 
 ### Netlify
-1. Connect repository in [netlify.com](https://netlify.com/).
-2. Build command: `npm run build`
-3. Publish directory: `dist`
-4. Add environment variables under Site Configuration.
-5. Deploy site.
+1. Run `npm run build` and deploy the `dist/` folder at [app.netlify.com](https://app.netlify.com/), or connect your GitHub repository directly.
 
 ---
 
-## 📄 License
-MIT License. Created for Mirza Akbar Ali Baig.
-#   M i r z a - P o r t f o l i o  
- 
+## Contact
+
+- **Email:** akbarbaig610@gmail.com
+- **GitHub:** [Mirza-Akbar21](https://github.com/Mirza-Akbar21)
+- **LinkedIn:** [Mirza Akbar Ali Baig](https://linkedin.com/in/mirza-akbar-ali-baig)
